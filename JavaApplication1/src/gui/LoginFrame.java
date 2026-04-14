@@ -66,7 +66,11 @@ public class LoginFrame extends JFrame {
                         ApiClient.setToken(token);
 
                         SwingUtilities.invokeLater(() -> {
-                            new MainFrame(role);
+                            if ("company".equalsIgnoreCase(role) || "admin".equalsIgnoreCase(role)) {
+                                new CompanyFrame();
+                            } else {
+                                new MainFrame();
+                            }
                             dispose();
                         });
 
